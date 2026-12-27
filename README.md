@@ -4,7 +4,7 @@
 
 **Professional disk diagnostics, history and management for Windows technicians.**
 
-Version 1.9.0 · Windows 10 20H1 or later, 64-bit · No .NET installation required
+Version 2.0.0 · Windows 10 20H1 or later, 64-bit · No .NET installation required
 
 Published installers and checksums are available as GitHub Release assets in this repository.
 
@@ -15,8 +15,9 @@ Published installers and checksums are available as GitHub Release assets in thi
 ![The Overview page](docs/images/overview-dark.png)
 
 OZFA Disk Control is a desktop workstation for people who work with disks: HDDs, SSDs, NVMe
-drives, USB storage, and disks being prepared for CCTV and NVR duty. It identifies every device
-properly rather than by drive letter, reads its condition, remembers what it has seen over time,
+drives, USB storage, and disks being prepared for CCTV and NVR duty. It asks each drive itself, with
+its own engine, through a SATA port, an M.2 slot or a USB dock. It identifies every device properly
+rather than by drive letter, explains its condition, remembers what it has seen over time,
 tests it — reading by default, writing only when a reviewed plan is confirmed — takes it from intake
 to a verdict, prepares or erases it when you ask, and refuses to touch anything it cannot positively
 identify.
@@ -31,33 +32,42 @@ attached device at once, and the pages behind them are one press away.
 | | |
 | --- | --- |
 | ![SMART](docs/images/smart-dark.png) | ![History](docs/images/history-dark.png) |
-| **S.M.A.R.T.** — the full attribute table with raw values, thresholds and what each one means. | **History** — what a disk has done over time, and what changed between two inspections. |
-| ![Tests](docs/images/tests-dark.png) | ![Tools](docs/images/tools-light.png) |
-| **Tests** — read-only quick check, surface scan with a live block map, and a sequential benchmark. | **Disk tools** — planned, checked and confirmed before anything is written. |
+| **S.M.A.R.T.** — every attribute with its raw value, what it means and where it has been going. | **History** — what a disk has done over time, and what changed between two inspections. |
+| ![Sector repair](docs/images/repair-dark.png) | ![Tools](docs/images/tools-light.png) |
+| **Sector repair** — what was rewritten, what could be saved, and where on the drive it was. | **Disk tools** — planned, checked and confirmed with one button that names the disk. |
+| ![Library](docs/images/library-dark.png) | |
+| **Library** — every drive ever seen, with the readings of imported Hard Disk Sentinel reports. | |
 
-*Disk serial numbers are redacted in these screenshots. Everything else is a real capture.*
+*The drives in these pictures are simulated.*
 
 ## What it does
 
 - **Finds and identifies** every physical disk — model, serial, firmware, bus, capacity, logical
   and physical sector size — and keeps that identity stable across ports, renumbering and
   reconnection.
-- **Reads condition**: health, temperature, performance, power-on time, lifetime writes, sector
-  counters and the full SMART attribute table.
+- **Reads condition from the drive itself** *(new in 2.0)*, with no other program installed: health,
+  temperature, power-on time, lifetime writes, sector counters, the full SMART table, and the drive's
+  own error, self-test, statistics and pending-defect logs. SATA and NVMe, on the board or in a dock.
+- **Explains the score** *(new in 2.0)*: every point a drive is short of 100 is named, with what it
+  means and what to do next. A good score lists what was checked and found in order.
+- **Repairs unreadable sectors** *(new in 2.0, not yet hardware validated)*: finds them, saves what can
+  still be read, rewrites only what cannot, and proves each one on the media.
 - **Remembers**: event-driven history per device, a searchable library of every disk the
   installation has ever seen, and a "what changed" comparison between any two inspections.
+- **Takes your old records with it** *(new in 2.0)*: drop Hard Disk Sentinel reports, single files,
+  folders or zips, on the Library page, and each drive's earlier readings become its history.
 - **Warns**: provider-neutral alerting with thresholds you set, duplicate suppression, and
   Windows notifications, organized by disk so one drive's alerts are one click away.
 - **Tests, without writing**: quick check, read/verify, a full surface scan with a response-time
   block map, and a sequential read benchmark with temperature measured either side.
-- **Burn-in and counterfeit detection** *(new in 1.9, not yet hardware validated)*: a write-verify
+- **Burn-in and counterfeit detection** *(not yet hardware validated)*: a write-verify
   burn-in that writes every block with the patterns you choose and reads every block back; a fast,
   sampled capacity check for USB sticks and cards that report more space than they have; and
   position-tagged sectors that name the address a wrongly-returned block came from, so a counterfeit
   is found and its real size estimated. Live progress, throughput, time left and a block map while
   it runs; every failed range, the coverage and a five-word verdict afterwards. Nothing is ever
   passed on the strength of a write that returned success.
-- **Overwrite erase** *(new in 1.9, not yet hardware validated)*: zeros, ones or a seeded random
+- **Overwrite erase** *(not yet hardware validated)*: zeros, ones or a seeded random
   pattern over every block, with a full read-back, for drives whose firmware erase is unavailable.
   Its record says plainly what an overwrite cannot reach — remapped sectors, and on SSDs and flash
   the over-provisioned areas — and never calls it a purge.
@@ -91,7 +101,7 @@ attached device at once, and the pages behind them are one press away.
   shown in full, and confirmed before it runs, with an extra warning when the drive is failing
   and an audit entry that survives the application being closed part-way.
 - **Quick Format Disk**: right-click a device, read one confirmation that names it and lists every
-  partition it will destroy, tick one box. All partitions are removed, one is created across the
+  partition it will destroy, press *Format Disk 2*. All partitions are removed, one is created across the
   whole disk and formatted, from defaults you set once. The dialog is short because the decisions
   were moved into Settings, not because the checks were removed: the device is still refused when
   Windows depends on it, still re-identified immediately before every write, and the run still
@@ -125,8 +135,8 @@ behave identically; the only difference is where they keep their data.
 
 | | |
 | --- | --- |
-| **`OZFA-Disk-Control-v1.9.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
-| **`OZFA-Disk-Control-v1.9.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
+| **`OZFA-Disk-Control-v2.0.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
+| **`OZFA-Disk-Control-v2.0.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
 
 Both are self-contained — the .NET runtime is inside the download. That is deliberate: this is a
 tool you reach for on a machine that is already in trouble, and "install the .NET Desktop Runtime
@@ -140,7 +150,7 @@ Full instructions, including how to uninstall and what is left behind, are in
 `SHA256SUMS.txt` is attached to every release. On Windows:
 
 ```powershell
-Get-FileHash .\OZFA-Disk-Control-v1.9.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\OZFA-Disk-Control-v2.0.0-Setup.exe -Algorithm SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt`. From 1.4.0 the file also works
@@ -149,52 +159,35 @@ with `sha256sum -c SHA256SUMS.txt` on Linux or Git Bash.
 The release is **not code-signed**, so Windows SmartScreen will warn that the publisher is
 unrecognised. Verify the checksum, then choose **More info → Run anyway**.
 
-## Health data requires Hard Disk Sentinel Professional
+## Health data
 
-Version 1 reads advanced health data — the health percentage, the SMART attribute table,
-temperature and SSD wear — from **Hard Disk Sentinel Professional** over WMI.
+Health comes from the drive, read by OZFA Disk Control's own engine. **No other program is needed.**
 
-**That is a separate commercial product by a different author. It is not bundled with OZFA Disk
-Control, is not installed by it, and is not redistributed by it. You need your own legitimate
-licence.** Enable *Report status to WMI* in its configuration, then press **Rescan** in OZFA Disk
-Control.
+It reaches SATA drives on a motherboard port, NVMe drives in an M.2 slot, and drives in USB docks and
+enclosures: SATA drives through the SAT standard that most docks pass on, NVMe drives through the
+bridges of JMicron, ASMedia and Realtek. A dock that passes nothing on is listed as Windows sees it,
+and the page says why there is no reading.
 
-Everything else works without it: discovery, disk identity, partitions and volumes, capacity, read
-tests, surface scans, benchmarks, reports, history of what it can see, the shared library and the
-disk tools. Health readings are reported as unavailable rather than guessed. The Diagnostics page
-shows exactly what the provider returned, field by field, which is the first place to look when a
-device is detected but has no health data.
+Windows hands a drive's health data to administrators only, so the application asks for those rights
+when it starts. Decline, or switch that off in Settings, and everything except health and the disk
+tools works as before.
 
-### Plugging in and swapping disks
+**A drive in a dock is shown by its own name.** Its own model and serial number replace the dock's in the
+list, the Library, the history and the reports, and the drive is asked again before every write. A
+reading is never carried over to the drive that takes its place.
 
-Hard Disk Sentinel scans on its own schedule, so after a disk is plugged in or swapped it can take
-several seconds to describe the new hardware. OZFA Disk Control waits for it rather than guessing:
+**The score** was fitted on 3,247 readings of workshop hard disks and checked against 3,985 readings that
+had played no part in the fit. There it falls in the same severity band as an established commercial tool
+93 % of the time, and within one band 99.7 % of the time. No solid-state drive was among them; the flash
+and NVMe rules follow what the specifications define the fields to mean.
 
-- **A disk being waited on reads "Detecting health data…"**, not "No health data". The application
-  keeps asking for up to about a minute and stops the moment a reading arrives. If none does, the
-  disk then reports no health data.
-- **A reading from a disk that has been removed is never shown on the disk that replaced it.** When
-  drives are swapped in a dock, Windows gives the new drives the disk numbers the old ones had while
-  Hard Disk Sentinel is still describing the old ones. Those readings are held back — across any
-  number of refreshes, and through a manual Rescan — until Sentinel demonstrably reads the hardware
-  again. A disk whose reading is held reads **"Waiting for provider rescan"**. A drive that reports
-  its own serial number keeps its reading throughout, including when it is moved to a different port.
-- **How soon figures appear after a swap is decided by Hard Disk Sentinel's own scan.** Sentinel
-  publishes no scan time, so OZFA Disk Control declines to show a record it cannot prove is current
-  rather than guessing. If a disk shows no health data, **Why no health data?** on its Overview saves
-  a diagnostic archive — provider status, published records, matching verdicts and recent logs, with
-  serial numbers and names replaced by placeholders — that explains why.
-- **Rows stay in place.** External disks keep their row in the disk list, and a drive pushed into a
-  dock bay takes the row of the drive it replaced.
-- **Disks in a USB adapter or dock are named after the drive**, as Hard Disk Sentinel reads it, even
-  when the adapter reports a plausible-looking name of its own — in the disk list, the Library, the
-  Alerts page and reports. The adapter is shown alongside. This
-  is display only: which disk a destructive operation targets is always decided by the identity
-  Windows reports, and the Tools page shows that identity.
+**Hard Disk Sentinel is optional.** If it is running with *Report status to WMI* enabled, a drive the
+engine cannot reach shows what Sentinel publishes for it. It is a separate commercial product by a
+different author and is neither bundled nor required.
 
-These behaviours are covered by automated tests that reproduce the reported scenarios, but they have
-**not yet been verified against a real dock or USB adapter**. What a particular dock reports, and how
-quickly a particular Hard Disk Sentinel installation rescans, decide what you will actually see.
+The engine was developed against simulated drives and has **not yet been verified on real hardware**. It
+can only read, so the worst it can do is show nothing. If a drive shows no health, **Why no health data?**
+on its Overview saves a diagnostic archive, with serial numbers and names replaced by placeholders.
 
 ## Safety
 
@@ -210,10 +203,14 @@ This application can destroy data. Everything below is enforced in code and cove
   explicit confirmation. What they earn is a warning naming exactly what is about to be destroyed.
 - **A drive letter alone never selects a target.** Identity is resolved to a physical device.
 - Every destructive plan is **shown in full** — model, serial, capacity, physical disk number and
-  the affected partitions — and **confirmed explicitly** before anything is written. Quick Format
-  Disk is confirmed by one acknowledgement rather than a typed phrase, which is a change of
-  ceremony and nothing else: every check listed here applies to it unchanged, and the
-  acknowledgement is enforced where the work happens, not by a greyed-out button.
+  the affected partitions — and **confirmed explicitly** before anything is written, with one button
+  that names the action and the disk it acts on: *Format Disk 2*, *Erase Disk 3*. Nothing is typed, and
+  every check listed here applies whatever is confirmed.
+- **A drive in a dock is identified by itself, not by the dock.** Many docks give one serial number to
+  every drive they hold, so the drive is asked for its own, again at the moment of writing. A drive that
+  does not answer is not written to.
+- **A repair writes only to sectors that will not read**, and to none of them unless a sector known to be
+  good has just been read: a dock that stops answering is never mistaken for a bad drive.
 - The target is **re-checked against the device immediately before execution, and again before
   every step that writes**, including whether the running Windows has come to depend on it since
   the plan was built. An operation follows the device, not the disk number it had when the plan was
@@ -223,9 +220,9 @@ This application can destroy data. Everything below is enforced in code and cove
 - **An ambiguous identity fails closed**, never open.
 - **Needing administrator rights is never reported as protection.** It is a separate state with its
   own way out — *Continue as administrator* restarts the application elevated and reopens the same
-  device, then asks for the plan to be built and confirmed again against a fresh scan. Normal
-  startup is not elevated; Settings offers an off-by-default *Always start as administrator* for a
-  dedicated bench machine, which changes when the consent prompt appears and nothing else.
+  device, then asks for the plan to be built and confirmed again against a fresh scan. The
+  application asks for the rights when it starts, because reading health needs them; Settings switches
+  that off.
 - **A firmware erase runs on one disk at a time**, re-reads the drive's security and sanitize state
   immediately before the command and refuses on any change, is never sent through a USB bridge,
   and never unlocks, bypasses or removes a password it did not set. A command that returned is not
@@ -251,10 +248,10 @@ This application can destroy data. Everything below is enforced in code and cove
 >
 > The planner, the safety checks, the confirmation flow and the dry run are complete and covered by
 > tests, including every refusal Quick Format Disk and the firmware erase can produce. A **real
-> format, repartition, firmware erase or write-engine run has so far only been executed against
-> test backends and simulated drives**, because no disposable disk was available during
+> format, repartition, firmware erase, write-engine run or sector repair has so far only been executed
+> against test backends and simulated drives**, because no disposable disk was available during
 > development — no Secure Erase, Sanitize or Format command has been sent to a drive, and **no block
-> has been written to a real drive by the 1.9.0 write engine** (burn-in, capacity check, overwrite).
+> has been written to a real drive by the write engine** (burn-in, capacity check, overwrite, repair).
 > The application says so at the point a real run is chosen, on the Tools page and in the Quick
 > Format dialog, and every erase and write-test record says so too. Treat a real run as unproven,
 > and use a disk you can afford to lose. **Tools › Validate…** walks through proving each workflow

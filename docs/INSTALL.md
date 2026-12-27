@@ -5,7 +5,7 @@ the only difference is where they keep their data.
 
 | | Installer | Portable |
 | --- | --- | --- |
-| File | `OZFA-Disk-Control-v1.7.0-Setup.exe` | `OZFA-Disk-Control-v1.7.0-Portable.zip` |
+| File | `OZFA-Disk-Control-v2.0.0-Setup.exe` | `OZFA-Disk-Control-v2.0.0-Portable.zip` |
 | Installs to | `C:\Program Files\OZFA Disk Control` | wherever you unzip it |
 | Data, settings and logs | `%LOCALAPPDATA%\OZFA\DiskControl` | `Data\` beside the executable |
 | Start Menu and uninstall entry | yes | no |
@@ -19,12 +19,11 @@ first. That is deliberate — this is a tool you reach for on a machine that is 
 
 - Windows 10 version 2004 (build 19041) or later, or Windows 11. 64-bit.
 - No .NET installation required.
-- **For advanced health data:** your own licensed installation of **Hard Disk Sentinel
-  Professional**, with WMI support enabled. See [Health data](#health-data) below.
+- Administrator rights to read health data and to use the disk tools. See [Health data](#health-data).
 
 ## Installer
 
-1. Run `OZFA-Disk-Control-v1.7.0-Setup.exe`.
+1. Run `OZFA-Disk-Control-v2.0.0-Setup.exe`.
 2. Windows SmartScreen may warn that the publisher is unrecognised — the release is not
    code-signed. Choose **More info → Run anyway** if you are satisfied the download is genuine;
    the checksums are published with the release.
@@ -54,7 +53,7 @@ record of every disk it has ever seen. To remove those as well, delete:
 
 ## Portable
 
-1. Unzip `OZFA-Disk-Control-v1.7.0-Portable.zip` anywhere — a USB stick, a technician's folder, a
+1. Unzip `OZFA-Disk-Control-v2.0.0-Portable.zip` anywhere — a USB stick, a technician's folder, a
    network share you have write access to.
 2. Run `OzfaDiskControl.exe`.
 
@@ -100,22 +99,17 @@ front instead of launching a second copy.
 
 ## Health data
 
-OZFA Disk Control's version 1 reads advanced health data — the health percentage, the SMART
-attribute table, temperature and the SSD wear figures — from **Hard Disk Sentinel Professional**
-over WMI. That is a separate commercial product. It is **not bundled**, **not installed** and
-**not redistributed** by OZFA Disk Control, and you need your own legitimate licence for it.
+OZFA Disk Control reads health from the drives themselves. **No other program is needed.** It works for
+SATA drives, NVMe drives, and drives in USB docks and enclosures that pass the drive's data on.
 
-To make it available:
+Windows gives a drive's health data to administrators only, so the application asks for administrator
+rights when it starts. If they are declined it still runs, and the Overview page offers *Read as
+administrator*. The prompt can be switched off under **Settings › Application**.
 
-1. Install Hard Disk Sentinel **Professional** on the same machine.
-2. In Hard Disk Sentinel, enable WMI support: **Configuration → Advanced → Integration →
-   Report status to WMI** (the exact wording varies by version).
-3. In OZFA Disk Control, press **Rescan**. The status bar's **Health data** segment shows
-   `Connected` and how many of the detected devices reported in.
+If a drive in a dock shows no health, the dock most likely does not pass it on; try a SATA port or another
+dock. The **Diagnostics** page shows how each device was reached and what it answered.
 
-Without it, everything else still works: device discovery, disk identity, partitions and volumes,
-capacity, read tests, surface scans, benchmarks, reports, history of what it can see, the shared
-library and the disk tools. The health readings are reported as unavailable rather than guessed.
-
-The **Diagnostics** page shows exactly what the provider returned, field by field, including the
-raw values, which is the first place to look if a device is detected but has no health data.
+**Optional:** if Hard Disk Sentinel is running on the same machine with *Report status to WMI* enabled, a
+drive the engine cannot reach shows what Sentinel publishes for it. It is a separate commercial product,
+neither bundled nor required. Reports it saved can be dropped on the **Library** page, and each drive's
+earlier readings become its history.

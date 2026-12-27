@@ -20,26 +20,20 @@ copy. The `Data` folder is left where it is if you do.
 
 - Finds every physical disk and identifies it properly — model, serial, firmware, bus, capacity,
   sector sizes — rather than by drive letter.
+- Reads each drive's health itself: SMART, NVMe health and the drive's own logs, in a dock too.
 - Shows partitions, volumes, capacity and what is protected.
 - Runs read-only tests: a quick check, a full surface scan with a block map, and a sequential
   read benchmark.
 - Records history, raises alerts, and produces technician reports as PDF, JSON or CSV.
-- Plans disk operations, checks them against the safety rules, and runs them as dry runs.
+- Plans disk operations, checks them against the safety rules, and rehearses or runs them.
 
 ## What needs something else
 
-**Advanced health data — the health percentage, the SMART attribute table, temperature and SSD
-wear — comes from Hard Disk Sentinel Professional over WMI.** That is a separate commercial
-product by a different author. It is not included here, is not installed by this application, and
-you need your own legitimate licence for it. Enable **Report status to WMI** in its configuration
-and press **Rescan**.
+**Health data and disk operations need administrator rights.** Windows gives a drive's SMART and NVMe
+data to administrators only, so the application asks for those rights when it starts. No other program is
+needed. Decline and it still runs; the pages that need more offer to restart with the rights.
 
-Without it everything above still works. The health readings are reported as unavailable rather
-than guessed at.
-
-**Executing a disk operation** — formatting, partitioning, assigning a drive letter — needs
-administrator rights. Right-click `OzfaDiskControl.exe` and choose **Run as administrator**.
-Planning, reviewing and dry runs all work without. The status bar says which you have.
+Planning, reviewing and dry runs of disk operations work without. The status bar says which you have.
 
 ## Things worth knowing
 

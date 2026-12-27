@@ -1,5 +1,76 @@
 # Changelog
 
+## 2.0.0 — 2026-12-27
+
+OZFA Disk Control reads drives itself. Health no longer depends on Hard Disk Sentinel or on any other
+program: the application has its own engine, which talks to SATA drives, NVMe drives and the drives in
+USB docks. Around it, the Overview page now says what is wrong, why, and what to do; unreadable sectors
+can be repaired; years of Sentinel reports can be brought along; and nothing asks for a typed phrase.
+
+**NOT YET HARDWARE VALIDATED.** The engine and the repair were developed and tested against simulated
+drives, temporary image files and the text of 7,232 saved reports. Neither has met a real drive yet. The
+engine can only read, so the worst it can do is show nothing. The repair writes, so try it first on a
+drive that may be lost; validation step B7 is the procedure.
+
+### Added
+
+- **OZFA Engine.** SMART attributes and thresholds, the drive's own failure prediction, the error,
+  self-test, statistics and pending-defect logs, temperature with its recorded extremes, Seagate's FARM
+  log, and the NVMe health log. SATA drives are read on a motherboard port and through docks that follow
+  the SAT standard; NVMe drives in an M.2 slot and through JMicron, ASMedia and Realtek enclosures. It can
+  express reads only, leaves a sleeping drive asleep, and never speaks to a drive that is erasing itself.
+
+- **Drives in a dock by their real name.** The drive's own model and serial number replace the dock's, in
+  the list, the history and the safety checks. A dock that gives every drive the same serial number no
+  longer makes them look like one drive, and history already filed under the old name moves with it. The
+  drive is asked again before every write. NVMe drives show the serial number on their label too, where
+  Windows only repeats their unique id.
+
+- **A health score that explains itself.** Every point short of 100 has a reason beside it, with what it
+  means. A good score lists what was checked and found in order. The score was fitted on 3,247 readings of
+  workshop hard disks and checked against 3,985 others: the same severity band as an established
+  commercial tool 93 % of the time, within one band 99.7 % of the time.
+
+- **Repair unreadable sectors** (Tools). Reads around the places the drive's logs and the last scan name,
+  or the whole drive; saves what can still be read; rewrites only sectors that will not read; and proves
+  each on the media. Nothing is written unless a sector known to be good has just been read, so a dock
+  that stops answering is never mistaken for a failing drive.
+
+- **Import Hard Disk Sentinel reports** (Library). Files, folders and zip archives, chosen or dropped.
+  Every drive's earlier readings become its history and trend, and dropping the same folder again adds
+  only what is new.
+
+- **S.M.A.R.T. in plain words.** The selected attribute is explained, its value given with a unit, and its
+  stored readings charted, imported ones included.
+
+- **Self-tests in docks** that pass ATA commands on, once the drive has said which one it is.
+
+### Changed
+
+- **Confirmation is one button.** It names the action and the disk, *Format Disk 2*, beside the model,
+  serial number and capacity. The typed phrase, the tick boxes and the confirmation-level setting are
+  gone. *Dry run* is a button of its own. What protects the wrong disk is unchanged: the running Windows'
+  disks are refused, and the target is identified again before the run and before every write.
+
+- **Overview** is rebuilt around the verdict: the score, the finding, the advice, the counters that decide
+  it, and the reasons. Health is read again every minute.
+
+- **Every page works in a small window.** Pages scroll as a whole once they no longer fit, tables leave
+  out columns shown elsewhere, and the confirmation is always reachable.
+
+- **Administrator rights are asked for at start-up**, because Windows gives a drive's health data to
+  administrators only. Decline, and everything else still works; **Settings › Application** switches the
+  prompt off.
+
+- **Hard Disk Sentinel is an optional second source**, used only for a drive the engine cannot reach.
+
+### Fixed
+
+- Two services filing a newly connected drive at the same moment could lose its first reading.
+- Intake could take in drives that were already connected when the application started.
+- Counts read "1 device" or "3 devices" instead of "device(s)", table cells line up with their headers,
+  and a sorted column shows which way it is sorted.
+
 ## 1.9.0 — 2026-10-09
 
 The write engine, and intake to verdict. A dedicated, isolated engine that writes every block of a

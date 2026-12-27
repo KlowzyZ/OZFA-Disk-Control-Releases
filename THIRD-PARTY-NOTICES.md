@@ -32,7 +32,7 @@ and so no attribution condition attached to anything the user sees.
 | Serilog.Extensions.Hosting | 9.0.0 | Apache-2.0 | Structured logging, wired into the host. |
 | Serilog.Sinks.File | 7.0.0 | Apache-2.0 | The rolling log file under the data directory. |
 | Serilog.Sinks.Debug | 3.0.0 | Apache-2.0 | Debugger output. Only enabled when a debugger is attached. |
-| System.Management | 10.0.0 | MIT | WMI queries: disk enumeration and the health provider. |
+| System.Management | 10.0.0 | MIT | WMI queries: disk enumeration and the optional second health source. |
 | System.Security.Cryptography.ProtectedData | 10.0.0 | MIT | DPAPI protection for the stored shared-library access token. |
 
 ## Build-time only
@@ -44,12 +44,21 @@ These are used to produce a release and are not part of any shipped artifact.
 | xunit | 2.9.3 | Apache-2.0 | The test suite. |
 | xunit.runner.visualstudio | 3.1.0 | Apache-2.0 | Test discovery and execution. |
 | Microsoft.NET.Test.Sdk | 17.14.1 | MIT | Test host. |
-| Inno Setup | 6.x | Inno Setup licence (free, including commercial use) | Compiles the Windows installer. Not redistributed; the installer it produces contains no Inno Setup source. |
+| Inno Setup | 6.x or 7.x | Inno Setup licence (free, including commercial use) | Compiles the Windows installer. Not redistributed; the installer it produces contains no Inno Setup source. |
 | Pillow | 11.x | MIT-CMU | Renders the brand assets at build time. Build tool only; not shipped. |
 
 ## Not bundled
 
-**Hard Disk Sentinel Professional** is a separate commercial product by Janos Mathe. OZFA Disk
-Control reads the data it publishes over WMI when it is present and licensed on the same machine.
-It is not included in any OZFA Disk Control artifact, is not installed, is not redistributed, and
-none of its icons, artwork, strings or code are used. See the notes on the About page and in the README.
+**Hard Disk Sentinel** is a separate commercial product by Janos Mathe. It is optional: OZFA Disk Control
+reads drives with its own engine, and uses the data Sentinel publishes over WMI, when it is present and
+licensed on the same machine, only for a drive the engine cannot reach. It can also import reports that
+Sentinel saved. It is not included in any OZFA Disk Control artifact, is not installed, is not
+redistributed, and none of its icons, artwork, strings or code are used. See the notes on the About page
+and in the README.
+
+## Consulted, not included
+
+The drive engine is original code written from the published ATA, SAT, SCSI and NVMe specifications.
+**smartmontools** (GPL-2.0-or-later) was consulted as a reference for how the USB bridges of JMicron,
+ASMedia and Realtek wrap NVMe commands, which their makers do not publish. No smartmontools code, drive
+database or text is included in any OZFA Disk Control artifact.
