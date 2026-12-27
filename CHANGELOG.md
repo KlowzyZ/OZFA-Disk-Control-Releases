@@ -1,5 +1,47 @@
 # Changelog
 
+## 3.0.0 — 2026-12-28
+
+A new face, less of it, and two more languages. The interface was redrawn from nothing: the drives stay on
+the left, everything else is on one bar at the top, and the pages lost the panels nobody read. It uses less
+than half the memory it did.
+
+**NOT YET HARDWARE VALIDATED.** What 2.0.0 said still holds: the engine's reading, the repair and the write
+tests were developed against simulated drives and have not been verified on a real one. Nothing in how a
+disk is read or written changed in this release.
+
+### Added
+
+- **Turkish and Arabic**, beside English. Chosen with the button next to the theme, or in Settings. Arabic
+  runs right to left. Reports, saved records and the names of SMART attributes stay in English, and a rare
+  technical message may still appear in English.
+- **A Stop button** on everything that can be stopped, large and red, and a second one on the bar at the
+  bottom that follows a run onto every other page. A firmware erase cannot be stopped, and says so.
+- **The volumes** under the drive list, with their free space.
+- **Coloured icons**, and a picture for each kind of drive.
+
+### Changed
+
+- **Tools** is a page of tiles. Pick one, press its button, read one confirmation that names the disk, its
+  serial number and what is on it, and press the button with the disk's number. The separate review and
+  confirm sections are gone; every check behind them still runs.
+- **Running time in days.** Above 24 hours it reads *1,100 days, 11 hours* instead of a count of hours.
+- **Overview, Tests, History, Settings and About** say the same with less.
+- **Memory.** On simulated drives, private memory with the window open fell from 182 to 84 MB, and with
+  every page visited from 199 to 91 MB. The installed application is 23 MB smaller.
+- The window no longer uses the graphics card to draw, which is part of that saving.
+
+### Removed
+
+- **Compare drives** and the **Bench** page. Checking drives as they arrive in a bay still works, and earlier
+  sessions stay in the history.
+- **The dry run button.** The confirmation shows the same steps before anything is written.
+- The separate Quick Format window. *Format disk* does the same through the one confirmation.
+
+### Fixed
+
+- The file version of 2.0.0 said 1.9.0.0. It now follows the product version.
+
 ## 2.0.0 — 2026-12-27
 
 OZFA Disk Control reads drives itself. Health no longer depends on Hard Disk Sentinel or on any other

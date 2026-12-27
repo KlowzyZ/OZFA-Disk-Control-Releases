@@ -4,7 +4,7 @@
 
 **Professional disk diagnostics, history and management for Windows technicians.**
 
-Version 2.0.0 · Windows 10 20H1 or later, 64-bit · No .NET installation required
+Version 3.0.0 · English, Turkish and Arabic · Windows 10 20H1 or later, 64-bit · No .NET installation required
 
 Published installers and checksums are available as GitHub Release assets in this repository.
 
@@ -18,7 +18,7 @@ OZFA Disk Control is a desktop workstation for people who work with disks: HDDs,
 drives, USB storage, and disks being prepared for CCTV and NVR duty. It asks each drive itself, with
 its own engine, through a SATA port, an M.2 slot or a USB dock. It identifies every device properly
 rather than by drive letter, explains its condition, remembers what it has seen over time,
-tests it — reading by default, writing only when a reviewed plan is confirmed — takes it from intake
+tests it — reading by default, writing only after a confirmation — takes it from intake
 to a verdict, prepares or erases it when you ask, and refuses to touch anything it cannot positively
 identify.
 
@@ -34,9 +34,9 @@ attached device at once, and the pages behind them are one press away.
 | ![SMART](docs/images/smart-dark.png) | ![History](docs/images/history-dark.png) |
 | **S.M.A.R.T.** — every attribute with its raw value, what it means and where it has been going. | **History** — what a disk has done over time, and what changed between two inspections. |
 | ![Sector repair](docs/images/repair-dark.png) | ![Tools](docs/images/tools-light.png) |
-| **Sector repair** — what was rewritten, what could be saved, and where on the drive it was. | **Disk tools** — planned, checked and confirmed with one button that names the disk. |
-| ![Library](docs/images/library-dark.png) | |
-| **Library** — every drive ever seen, with the readings of imported Hard Disk Sentinel reports. | |
+| **Sector repair** — live, with a Stop button that is always in reach. | **Disk tools** — pick a tool, confirm once with a button that names the disk. |
+| ![Library](docs/images/library-dark.png) | ![Arabic](docs/images/overview-arabic.png) |
+| **Library** — every drive ever seen, with the readings of imported Hard Disk Sentinel reports. | **In your language** — English, Turkish and Arabic. |
 
 *The drives in these pictures are simulated.*
 
@@ -45,16 +45,16 @@ attached device at once, and the pages behind them are one press away.
 - **Finds and identifies** every physical disk — model, serial, firmware, bus, capacity, logical
   and physical sector size — and keeps that identity stable across ports, renumbering and
   reconnection.
-- **Reads condition from the drive itself** *(new in 2.0)*, with no other program installed: health,
+- **Reads condition from the drive itself**, with no other program installed: health,
   temperature, power-on time, lifetime writes, sector counters, the full SMART table, and the drive's
   own error, self-test, statistics and pending-defect logs. SATA and NVMe, on the board or in a dock.
-- **Explains the score** *(new in 2.0)*: every point a drive is short of 100 is named, with what it
+- **Explains the score**: every point a drive is short of 100 is named, with what it
   means and what to do next. A good score lists what was checked and found in order.
-- **Repairs unreadable sectors** *(new in 2.0, not yet hardware validated)*: finds them, saves what can
+- **Repairs unreadable sectors** *(not yet hardware validated)*: finds them, saves what can
   still be read, rewrites only what cannot, and proves each one on the media.
 - **Remembers**: event-driven history per device, a searchable library of every disk the
   installation has ever seen, and a "what changed" comparison between any two inspections.
-- **Takes your old records with it** *(new in 2.0)*: drop Hard Disk Sentinel reports, single files,
+- **Takes your old records with it**: drop Hard Disk Sentinel reports, single files,
   folders or zips, on the Library page, and each drive's earlier readings become its history.
 - **Warns**: provider-neutral alerting with thresholds you set, duplicate suppression, and
   Windows notifications, organized by disk so one drive's alerts are one click away.
@@ -71,10 +71,6 @@ attached device at once, and the pages behind them are one press away.
   pattern over every block, with a full read-back, for drives whose firmware erase is unavailable.
   Its record says plainly what an overwrite cannot reach — remapped sectors, and on SSDs and flash
   the over-provisioned areas — and never calls it a purge.
-- **Works a whole bench at once**: select several devices and run the read-only checks across all
-  of them in one pass, scheduled so that drives sharing one adapter do not measure each other,
-  with a Pass / Warning / Fail verdict per device and a printable summary. Bench Mode cannot write
-  to a disk — there is no destructive step in it to enable.
 - **Runs the job**: a Jobs page per ticket, with the drives attached to it and everything recorded
   about them as one timeline; an active job whose ticket is stamped on new work; a technician
   report and a plainer customer report; and printable drive labels with a QR code that finds the
@@ -85,27 +81,29 @@ attached device at once, and the pages behind them are one press away.
   qualified stage by stage — identify, inspect, read tests, the destructive stage the profile calls
   for, verdict — as *Pass*, *Warning*, *Fail*, *Incomplete* or *Not assessed*. A burn-in or erase the
   profile requires is only ever opened on the Tools page for one drive, where it is reviewed and
-  confirmed; no profile, bench pass or intake can start one.
+  confirmed; no profile or intake can start one.
 - **Explains the device**: a Device page with the chain of devices between the disk and the
   computer, the negotiated USB speed and whether UASP is in use, capacity figures that expose a
   Host Protected Area, a configuration overlay or a 2 TiB bridge limit, plain-language findings
   for offline, read-only, zero-size and unreadable disks, and Locate Drive to flash the right
   drive's activity light.
+- **Speaks your language**: English, Turkish or Arabic, chosen beside the theme button. Reports, saved
+  records and SMART attribute names stay in English.
 - **Runs the drive's own self-tests**: SMART short and extended on SATA drives, Device Self-test on
   NVMe drives, with the result taken from the drive's own log.
 - **Reads the direction of travel**: what the stored inspections say about how health and the
   sector counters have moved, kept separate from what they are now, and never extrapolated into a
   prediction.
 - **Prepares disks**: initialize, GPT/MBR, create and delete partitions, drive letters, volume
-  labels, online/offline and quick format — each one planned, checked against the safety rules,
-  shown in full, and confirmed before it runs, with an extra warning when the drive is failing
-  and an audit entry that survives the application being closed part-way.
-- **Quick Format Disk**: right-click a device, read one confirmation that names it and lists every
-  partition it will destroy, press *Format Disk 2*. All partitions are removed, one is created across the
-  whole disk and formatted, from defaults you set once. The dialog is short because the decisions
-  were moved into Settings, not because the checks were removed: the device is still refused when
-  Windows depends on it, still re-identified immediately before every write, and the run still
-  stops if the disk has been unplugged or swapped for another one.
+  labels, online/offline and quick format — each one planned, checked against the safety rules
+  and confirmed before it runs, with an extra warning when the drive is failing and an audit entry that
+  survives the application being closed part-way. Anything running shows a Stop button; a firmware
+  erase, which cannot be stopped, says so instead.
+- **Formats a whole disk in one confirmation**: right-click a device, read one window that names it and
+  lists every partition it will destroy, press *Format Disk 2*. All partitions are removed, one is
+  created across the whole disk and formatted the way Settings says. The device is still refused when
+  Windows depends on it, still re-identified immediately before every write, and the run still stops if
+  the disk has been unplugged or swapped for another one.
 - **Manages disks where you look at them**: right-click menus on devices and on partitions, each
   entry enabled only where it is valid and disabled with the reason on hover rather than hidden; a
   Partitions page that accounts for the whole device, unallocated space included, as a summary
@@ -135,8 +133,8 @@ behave identically; the only difference is where they keep their data.
 
 | | |
 | --- | --- |
-| **`OZFA-Disk-Control-v2.0.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
-| **`OZFA-Disk-Control-v2.0.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
+| **`OZFA-Disk-Control-v3.0.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
+| **`OZFA-Disk-Control-v3.0.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
 
 Both are self-contained — the .NET runtime is inside the download. That is deliberate: this is a
 tool you reach for on a machine that is already in trouble, and "install the .NET Desktop Runtime
@@ -150,7 +148,7 @@ Full instructions, including how to uninstall and what is left behind, are in
 `SHA256SUMS.txt` is attached to every release. On Windows:
 
 ```powershell
-Get-FileHash .\OZFA-Disk-Control-v2.0.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\OZFA-Disk-Control-v3.0.0-Setup.exe -Algorithm SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt`. From 1.4.0 the file also works
@@ -239,23 +237,23 @@ This application can destroy data. Everything below is enforced in code and cove
   once more for its disk number, exact capacity and serial, and it is re-identified every 30 seconds
   while the run is under way: a swap, a renumbering, a disconnect, or a check that cannot be made
   stops the run. One erase or write run at a time, never queued.
-- **Intake and Bench only read.** Automation in a named bay runs a Bench pass, which has no way to
-  write, and never touches a drive that was already plugged in when the application started.
+- **Intake only reads.** Automation in a named bay runs read-only checks, has no way to write, and never
+  touches a drive that was already plugged in when the application started.
 - The shared library **only ever receives records**. Nothing on a network can start an operation,
   run a test or reach a disk on this machine.
 
 > ### ⚠ Real destructive execution is not yet verified on hardware
 >
-> The planner, the safety checks, the confirmation flow and the dry run are complete and covered by
-> tests, including every refusal Quick Format Disk and the firmware erase can produce. A **real
+> The planner, the safety checks and the confirmation are complete and covered by tests, including every
+> refusal formatting a disk and the firmware erase can produce. A **real
 > format, repartition, firmware erase, write-engine run or sector repair has so far only been executed
 > against test backends and simulated drives**, because no disposable disk was available during
 > development — no Secure Erase, Sanitize or Format command has been sent to a drive, and **no block
 > has been written to a real drive by the write engine** (burn-in, capacity check, overwrite, repair).
-> The application says so at the point a real run is chosen, on the Tools page and in the Quick
-> Format dialog, and every erase and write-test record says so too. Treat a real run as unproven,
-> and use a disk you can afford to lose. **Tools › Validate…** walks through proving each workflow
-> on a disk you declare disposable, and keeps a record of what was actually tested.
+> The application says so in the confirmation, and every erase and write-test record says so too. Treat
+> a real run as unproven, and use a disk you can afford to lose. **Check these tools on this hardware**,
+> on the Tools page, walks through proving each workflow on a disk you declare disposable, and keeps a
+> record of what was actually tested.
 >
 > The 1.2 protection rules themselves were checked against real hardware: the system and boot disk
 > is refused with its dependencies named, and a secondary disk carrying a leftover Microsoft

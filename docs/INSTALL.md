@@ -5,7 +5,7 @@ the only difference is where they keep their data.
 
 | | Installer | Portable |
 | --- | --- | --- |
-| File | `OZFA-Disk-Control-v2.0.0-Setup.exe` | `OZFA-Disk-Control-v2.0.0-Portable.zip` |
+| File | `OZFA-Disk-Control-v3.0.0-Setup.exe` | `OZFA-Disk-Control-v3.0.0-Portable.zip` |
 | Installs to | `C:\Program Files\OZFA Disk Control` | wherever you unzip it |
 | Data, settings and logs | `%LOCALAPPDATA%\OZFA\DiskControl` | `Data\` beside the executable |
 | Start Menu and uninstall entry | yes | no |
@@ -23,7 +23,7 @@ first. That is deliberate — this is a tool you reach for on a machine that is 
 
 ## Installer
 
-1. Run `OZFA-Disk-Control-v2.0.0-Setup.exe`.
+1. Run `OZFA-Disk-Control-v3.0.0-Setup.exe`.
 2. Windows SmartScreen may warn that the publisher is unrecognised — the release is not
    code-signed. Choose **More info → Run anyway** if you are satisfied the download is genuine;
    the checksums are published with the release.
@@ -53,7 +53,7 @@ record of every disk it has ever seen. To remove those as well, delete:
 
 ## Portable
 
-1. Unzip `OZFA-Disk-Control-v2.0.0-Portable.zip` anywhere — a USB stick, a technician's folder, a
+1. Unzip `OZFA-Disk-Control-v3.0.0-Portable.zip` anywhere — a USB stick, a technician's folder, a
    network share you have write access to.
 2. Run `OzfaDiskControl.exe`.
 
@@ -75,13 +75,10 @@ Two things behave differently in the portable edition, both on purpose:
 
 ## Running it
 
-The application does not need administrator rights to discover disks, read health, SMART,
-temperature and partitions, record history, run read tests, or produce reports. The status bar
-says **Read-only** when it is not elevated.
-
-Administrator rights are needed only to **execute** a disk operation — formatting, partitioning,
-changing a drive letter. Planning one, reviewing it and running it as a dry run all work without
-elevation. Right-click the shortcut and choose **Run as administrator** when you need to execute.
+Windows gives a drive's health data to administrators only, so the application asks for those rights when it
+starts. Decline and it still discovers disks, shows partitions, records history and produces reports; health,
+SMART, tests and disk operations wait for the rights, and the pages that need them offer to restart with
+them. The status bar says **Read-only** when it is not elevated.
 
 ## Closing and the notification area
 

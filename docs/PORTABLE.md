@@ -25,7 +25,8 @@ copy. The `Data` folder is left where it is if you do.
 - Runs read-only tests: a quick check, a full surface scan with a block map, and a sequential
   read benchmark.
 - Records history, raises alerts, and produces technician reports as PDF, JSON or CSV.
-- Plans disk operations, checks them against the safety rules, and rehearses or runs them.
+- Formats, partitions, repairs and erases disks, after checking them against the safety rules.
+- Speaks English, Turkish and Arabic: the button beside the theme changes the language.
 
 ## What needs something else
 
@@ -33,7 +34,7 @@ copy. The `Data` folder is left where it is if you do.
 data to administrators only, so the application asks for those rights when it starts. No other program is
 needed. Decline and it still runs; the pages that need more offer to restart with the rights.
 
-Planning, reviewing and dry runs of disk operations work without. The status bar says which you have.
+The status bar says which you have.
 
 ## Things worth knowing
 
@@ -49,17 +50,16 @@ Planning, reviewing and dry runs of disk operations work without. The status bar
 
 ## Safety
 
-This application can destroy data. It refuses to target the Windows system and boot disk, refuses
-to target EFI, reserved and recovery partitions, never selects a target by drive letter alone,
+This application can destroy data. It refuses the disk Windows is running from
+and everything else the running Windows depends on, never selects a target by drive letter alone,
 shows the full identity of the device before acting, requires explicit confirmation, and
 re-checks the device immediately before execution.
 
 **Real destructive execution has not yet been verified against hardware.** The planner, the
-safety checks, the confirmation flow and the dry run are complete and tested; a real format or
-repartition has so far only been run against a test backend. The application says so at the point
-you choose a real run. Use a disk you can afford to lose.
+safety checks and the confirmation are complete and tested; a real format or repartition has so far
+only been run against a test backend. Use a disk you can afford to lose.
 
 ---
 
-`READ-ME-FIRST.md` · OZFA Disk Control v1.7.0 · KLOWZY · see `LICENSE` and
+`READ-ME-FIRST.md` · OZFA Disk Control · KLOWZY · see `LICENSE` and
 `THIRD-PARTY-NOTICES.md`

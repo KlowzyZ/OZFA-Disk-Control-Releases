@@ -5,12 +5,33 @@ this list is redistributable under a permissive licence, and every one of them i
 release artifacts actually contain — this is an inventory of what ships, not a list of what the
 repository happens to reference.
 
-The interface carries no third-party content at all.
+The OZFA Disk Control mark, the horizontal wordmark and the drawings of the drives are the product's own
+artwork. The only typefaces named are the ones Windows already provides.
 
-The OZFA Disk Control mark and the horizontal wordmark are the product's own artwork. Every other
-icon is original geometry drawn for this application, and the only typefaces named are the ones
-Windows already provides. There is no bundled icon set, icon font, illustration or stock artwork,
-and so no attribution condition attached to anything the user sees.
+## Icons
+
+| Component | Version | Licence | Why it is here |
+| --- | --- | --- | --- |
+| Fluent UI System Icons, by Microsoft (`@fluentui/svg-icons`) | 1.1.348 | MIT | The small glyphs and the coloured symbols of the interface, some of them recoloured. |
+
+> MIT License
+>
+> Copyright (c) 2020 Microsoft Corporation
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+> associated documentation files (the "Software"), to deal in the Software without restriction, including
+> without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+> following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial
+> portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+> LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+> EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+> IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+> THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Runtime
 
