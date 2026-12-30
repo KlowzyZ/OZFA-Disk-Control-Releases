@@ -12,7 +12,7 @@ Published installers and checksums are available as GitHub Release assets in thi
 
 ---
 
-![The Overview page](docs/images/overview-dark.png)
+![The Overview page](docs/images/overview-light.png)
 
 OZFA Disk Control is a desktop workstation for people who work with disks: HDDs, SSDs, NVMe
 drives, USB storage, and disks being prepared for CCTV and NVR duty. It asks each drive itself, with
@@ -34,7 +34,7 @@ attached device at once, and the pages behind them are one press away.
 | ![SMART](docs/images/smart-dark.png) | ![History](docs/images/history-dark.png) |
 | **S.M.A.R.T.** — every attribute with its raw value, what it means and where it has been going. | **History** — what a disk has done over time, and what changed between two inspections. |
 | ![Sector repair](docs/images/repair-dark.png) | ![Tools](docs/images/tools-light.png) |
-| **Sector repair** — live, with a Stop button that is always in reach. | **Disk tools** — pick a tool, confirm once with a button that names the disk. |
+| **Sector repair** — live, with a Stop button that is always in reach. | **Disk tools** — pick a tool, confirm once with a button that names the disk. Five of them open on request. |
 | ![Library](docs/images/library-dark.png) | ![Arabic](docs/images/overview-arabic.png) |
 | **Library** — every drive ever seen, with the readings of imported Hard Disk Sentinel reports. | **In your language** — English, Turkish and Arabic. |
 
