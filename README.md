@@ -4,7 +4,7 @@
 
 **Professional disk diagnostics, history and management for Windows technicians.**
 
-Version 3.0.0 · English, Turkish and Arabic · Windows 10 20H1 or later, 64-bit · No .NET installation required
+Version 3.1.0 · English, Turkish and Arabic · Windows 10 20H1 or later, 64-bit · No .NET installation required
 
 Published installers and checksums are available as GitHub Release assets in this repository.
 
@@ -52,6 +52,12 @@ attached device at once, and the pages behind them are one press away.
   means and what to do next. A good score lists what was checked and found in order.
 - **Repairs unreadable sectors** *(not yet hardware validated)*: finds them, saves what can
   still be read, rewrites only what cannot, and proves each one on the media.
+- **Erases weak areas** *(not yet hardware validated)*: shows the drive's sector list and writes zeros a
+  few gigabytes around every address in it, in one run, so the drive clears or replaces the weak sectors
+  nearby as well.
+- **Opens its strongest tools on request**: repair, weak area erase, secure erase, overwrite and burn-in are
+  locked until KLOWZY opens them for a computer. They are free, and the request is sent from inside the
+  program. See [Tools that open on request](#tools-that-open-on-request).
 - **Remembers**: event-driven history per device, a searchable library of every disk the
   installation has ever seen, and a "what changed" comparison between any two inspections.
 - **Takes your old records with it**: drop Hard Disk Sentinel reports, single files,
@@ -119,7 +125,7 @@ attached device at once, and the pages behind them are one press away.
   drive with queries that cannot change it, with every "no" explained. Diagnostics adds a
   troubleshooting report that says, per drive, why SMART, identity or an erase is unavailable
   through a particular USB bridge.
-- **Reports**: a technician report per device as PDF, JSON or CSV.
+- **Reports**: a technician report per device as PDF, JSON or CSV, or copied from the page as text.
 - **Keeps its records safe**: automatic, checked backups of the history, export and a guarded
   restore, erase records sealed into a tamper-evident chain, and settings that move between
   workstations.
@@ -133,8 +139,8 @@ behave identically; the only difference is where they keep their data.
 
 | | |
 | --- | --- |
-| **`OZFA-Disk-Control-v3.0.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
-| **`OZFA-Disk-Control-v3.0.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
+| **`OZFA-Disk-Control-v3.1.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
+| **`OZFA-Disk-Control-v3.1.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
 
 Both are self-contained — the .NET runtime is inside the download. That is deliberate: this is a
 tool you reach for on a machine that is already in trouble, and "install the .NET Desktop Runtime
@@ -148,7 +154,7 @@ Full instructions, including how to uninstall and what is left behind, are in
 `SHA256SUMS.txt` is attached to every release. On Windows:
 
 ```powershell
-Get-FileHash .\OZFA-Disk-Control-v3.0.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\OZFA-Disk-Control-v3.1.0-Setup.exe -Algorithm SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt`. From 1.4.0 the file also works
@@ -187,6 +193,50 @@ The engine was developed against simulated drives and has **not yet been verifie
 can only read, so the worst it can do is show nothing. If a drive shows no health, **Why no health data?**
 on its Overview saves a diagnostic archive, with serial numbers and names replaced by placeholders.
 
+## Tools that open on request
+
+Five tools can do the most harm in unpractised hands, so a download does not come with them open:
+
+| Tool | On the Tools page under |
+| --- | --- |
+| Secure erase | *Erase for good* |
+| Overwrite | *Erase for good* |
+| Repair bad sectors | *Test and repair* |
+| Erase weak areas | *Test and repair* |
+| Burn-in test | *Test and repair* |
+
+Everything else works without asking. Nothing is sold: there is no price, no account and no trial.
+
+**The places of bad sectors.** A drive with bad sectors names some of them, and a test finds more. Where they are
+on the drive is part of *Erase weak areas*, which lists them on the Tools page, and everything else that would
+name one opens with the same tool: the list in the report, the drive's error log on Overview, the results of
+tests and tools, their history, and the records of write tests and erases. Until then the same lists say what is
+wrong and how often, and that the places are left out. In a report that holds for the page, for what is copied,
+and for the PDF, JSON and CSV files. Counters, results and the picture of the surface are everybody's.
+
+**Asking.** A locked tool has a lock on its tile, and **Ask for access** where its button would be. The window
+asks for a name, a way to reach the person, what the tools are for, for how long (a week, a month, a year,
+without an end), which tools, and a message if they like. *What will be sent* lists every value before it is
+sent. KLOWZY reads each request; when the answer is yes, the tools open by themselves and Windows says so.
+**Settings → Access** shows where things stand, until when the tools are open, and the device code.
+
+**With a code.** KLOWZY can give somebody a code of twelve characters. **Settings → Access → Enter a code** takes
+it. It works once, for one computer, and needs the internet at that moment.
+
+**Without the internet.** The request can be saved as a file and sent from another device. The answer comes
+back as a text or a file and is entered in the same place as a code.
+
+**What holds the lock.** An answer is a licence for one device: which tools, and until when, signed with a key
+that exists only on KLOWZY's own computer. The program can check a signature and cannot make one. A run that
+has begun to write is finished even if the licence ends meanwhile.
+
+**Which device.** An installed copy belongs to its computer. A portable copy on a USB stick belongs to the
+stick, so a technician's tools come along to every computer it is put into. The device is recognised by a
+one-way hash of its serial number, made for this program alone; the number itself is not sent.
+
+**Ending.** A licence can have an end, and KLOWZY can withdraw one; the program learns of that when it is next
+online. Setting the clock back does not make a licence last longer: the tools close until the clock is right.
+
 ## Safety
 
 This application can destroy data. Everything below is enforced in code and covered by tests:
@@ -209,6 +259,11 @@ This application can destroy data. Everything below is enforced in code and cove
   does not answer is not written to.
 - **A repair writes only to sectors that will not read**, and to none of them unless a sector known to be
   good has just been read: a dock that stops answering is never mistaken for a bad drive.
+- **An erase of weak areas is destructive and says so.** The confirmation gives how much is erased, names
+  the partitions it reaches, and says when the partition table is inside one of the areas. Nothing outside
+  the areas is written.
+- **A locked tool is never reported as protection.** *This tool opens on request* is about who may use the
+  tool and says nothing about the disk. Opening a tool skips none of the checks on this list.
 - The target is **re-checked against the device immediately before execution, and again before
   every step that writes**, including whether the running Windows has come to depend on it since
   the plan was built. An operation follows the device, not the disk number it had when the plan was
@@ -249,7 +304,7 @@ This application can destroy data. Everything below is enforced in code and cove
 > format, repartition, firmware erase, write-engine run or sector repair has so far only been executed
 > against test backends and simulated drives**, because no disposable disk was available during
 > development — no Secure Erase, Sanitize or Format command has been sent to a drive, and **no block
-> has been written to a real drive by the write engine** (burn-in, capacity check, overwrite, repair).
+> has been written to a real drive by the write engine** (burn-in, capacity check, overwrite, repair, weak area erase).
 > The application says so in the confirmation, and every erase and write-test record says so too. Treat
 > a real run as unproven, and use a disk you can afford to lose. **Check these tools on this hardware**,
 > on the Tools page, walks through proving each workflow on a disk you declare disposable, and keeps a
@@ -261,10 +316,10 @@ This application can destroy data. Everything below is enforced in code and cove
 
 ## Privacy
 
-**Nothing about you or your hardware leaves your machine.** There is no telemetry, no analytics
-and no crash reporting.
+**Nothing about your disks ever leaves your machine, and nothing about you does unless you write it down and
+send it.** There is no telemetry, no analytics and no crash reporting.
 
-There are exactly two outbound connections the application can ever make:
+There are exactly three outbound connections the application can ever make:
 
 - **The update check**, to this repository's public releases feed. This one **is on by default** —
   shortly after start-up, and once a day after that. The request carries the running version
@@ -274,6 +329,13 @@ There are exactly two outbound connections the application can ever make:
   browser. Turn it off entirely in Settings → Updates; everything else works with no network at
   all. The **Stable** channel is the default and never offers a pre-release; **Beta** is opt-in.
 - **The shared library**, to a server address you type in yourself. Off by default.
+- **KLOWZY's website, for the [tools that open on request](#tools-that-open-on-request)**, and only once you
+  ask for them. The request carries what you wrote in its window, the program's version, edition and language,
+  the version of Windows, and a code that stands for this computer; the window lists all of it before you press
+  Send. After that the program connects while a request is waiting, when you enter a code or press *Check now*,
+  and once a day while the tools are open, with only the device code, the program's version and the licence's
+  number. If you never ask, it never connects. What happens to a request is described at
+  [klowzy.com/ozfa-disk-control/privacy](https://klowzy.com/ozfa-disk-control/privacy).
 
 Everything the application records — disk identities, inspections, SMART snapshots, alerts, test
 results, jobs and the disk-operation audit trail — is stored locally in a SQLite database, under

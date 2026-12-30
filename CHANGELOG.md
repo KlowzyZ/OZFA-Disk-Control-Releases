@@ -1,5 +1,60 @@
 # Changelog
 
+## 3.1.0 — 2026-12-31
+
+Weak sectors can be cleared the way technicians clear them by hand, a report can be copied without
+saving it first, and the five strongest tools now open on request.
+
+**NOT YET HARDWARE VALIDATED.** The new tool was developed against simulated drives and has not written to a
+real one. It destroys data in the areas it erases, so try it first on a drive that may be lost.
+
+### Added
+
+- **Erase weak areas**, on the Tools page under *Test and repair*. It shows the drive's sector list and
+  erases from 3 GB before to 3 GB after every address in it, all in one run, then reads the areas back and
+  writes again whatever did not take. 1, 5 and 10 GB can be chosen instead. The confirmation says how much is
+  erased, which partitions it reaches, and whether the partition table is among it. The result compares the
+  drive's own counters before and after.
+- **Five tools open on request**: repair bad sectors, erase weak areas, secure erase, overwrite and burn-in. They
+  stay free. Ask for them from inside the program, on the Tools page: say who you are, what for, and for how
+  long, and see everything that is sent before it is sent. When KLOWZY has said yes they open by themselves. A
+  code works too, and a computer without the internet can ask and be answered with a file. Everything else in
+  the program is open as before.
+- **Settings → Access**: what is open and until when, the state of a request, and the device code.
+- **The report can be selected and copied**: any part of it with the mouse, or all of it with *Copy all*.
+- **The sector list in the report**, with the place of each address on the drive.
+- **Where the bad sectors are opens together with *Erase weak areas***, in the report and on every page that would
+  name an address: the drive's error log on Overview, the results of the tests and tools, the history and the
+  records of write tests and erases. Until then the same lists say what is wrong and how often, say that the
+  places are left out, and offer to ask for them. What is on the screen fills itself in when the answer comes.
+
+### Changed
+
+- **The first run is light and fills the screen.** Dark is one press away on the top bar. A program that was
+  used before keeps the theme and the window it was left with.
+- **The Report button** is in the drive's header, beside the protection badge, instead of on the top bar.
+  Ctrl+R still works.
+- **The repair carries on when a drive drops a write from its cache.** Some drives accept a write to a bad
+  sector and only fail when the cache is written out. That used to end the run; now the sector is written
+  again and the read-back decides.
+- **Overview offers a repair only while the drive's counters call for one.** It used to go on offering it
+  because the drive's error log still named the old addresses.
+- **The program can connect to klowzy.com**, for the tools above and only after somebody has asked for them.
+  Nothing about the drives is ever sent. The README lists what is, and when.
+
+### Fixed
+
+- **A window that filled the screen came back small** from the notification area when it had been minimized first.
+- **A drive's report was half in English on the screen** in Turkish and Arabic. The files it is saved to stay in
+  English.
+- **Text in input fields began further in than the hint it replaced.**
+- **The columns of a table stayed squeezed together beside an empty strip** after the window had been made much
+  narrower.
+- **Bad sectors beyond 137 GB were placed at 137 GB.** The short error log holds a limit instead of the address when
+  it is too large for it. The address is now taken from the extended log, which is read further back than
+  before, and the limit is never taken for a place on the drive.
+- **In Arabic, counters read backwards.** *48 → 0* was laid out so that it read as *0 → 48*.
+
 ## 3.0.0 — 2026-12-28
 
 A new face, less of it, and two more languages. The interface was redrawn from nothing: the drives stay on

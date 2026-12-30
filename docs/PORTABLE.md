@@ -36,6 +36,11 @@ needed. Decline and it still runs; the pages that need more offer to restart wit
 
 The status bar says which you have.
 
+**Five tools open on request**: repair bad sectors, erase weak areas, secure erase, overwrite and burn-in. They
+are free. Press **Ask for access** on the Tools page, or enter a code under **Settings → Access**. They open for
+the USB stick this folder is on, so they come along to every computer you put it into. On an ordinary disk they
+open for that computer only.
+
 ## Things worth knowing
 
 - **Closing the window does not stop it.** It goes to the notification area and keeps monitoring.

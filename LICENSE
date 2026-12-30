@@ -35,7 +35,13 @@ agree to them, do not install or use it.
    e. remove or alter the product name, the copyright notices, or the attribution shown in the
       application or its documentation;
    f. use the OZFA or KLOWZY names or marks to endorse or promote anything without written
-      permission.
+      permission;
+   g. use a tool that opens on request without KLOWZY having opened it for the device it runs on,
+      or circumvent the means by which such tools are kept closed.
+
+   Some tools open only on request. KLOWZY opens them free of charge, for one device, for a time or
+   without an end, and may refuse a request or withdraw what it has opened. Nothing in this licence
+   is a promise that a request will be granted.
 
 3. OWNERSHIP
 
@@ -82,7 +88,16 @@ agree to them, do not install or use it.
 
 9. PRIVACY
 
-   OZFA Disk Control collects no telemetry and sends nothing anywhere by default. The only
-   outbound connections it can make are to a shared library server whose address you enter
-   yourself, and to the public releases feed to check for a newer version. Neither is enabled with
-   any personal data, and neither sends anything about you, your machine or your disks.
+   OZFA Disk Control collects no telemetry and never sends anything about your disks. It can make
+   three outbound connections:
+
+   a. to the public releases feed, to check for a newer version. This is on by default, can be
+      switched off, and carries nothing but the version you are running;
+   b. to a shared library server, only if you enter the address of one yourself;
+   c. to klowzy.com, only if you ask for a tool that opens on request. The request holds what you
+      write in it, the program's version, edition and language, the version of Windows, and a code
+      that stands for your device. The program shows all of it before it is sent. While you wait
+      for the answer and while a tool is open, it asks whether anything has changed, with that
+      code, its version and the number of your licence.
+
+   How requests are kept, and for how long: https://klowzy.com/ozfa-disk-control/privacy
