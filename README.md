@@ -4,7 +4,7 @@
 
 **Professional disk diagnostics, history and management for Windows technicians.**
 
-Version 3.1.0 · English, Turkish and Arabic · Windows 10 20H1 or later, 64-bit · No .NET installation required
+Version 3.2.0 · English, Turkish and Arabic · Windows 10 20H1 or later, 64-bit · No .NET installation required
 
 Published installers and checksums are available as GitHub Release assets in this repository.
 
@@ -139,8 +139,8 @@ behave identically; the only difference is where they keep their data.
 
 | | |
 | --- | --- |
-| **`OZFA-Disk-Control-v3.1.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
-| **`OZFA-Disk-Control-v3.1.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
+| **`OZFA-Disk-Control-v3.2.0-Setup.exe`** | Normal Windows installation: Start Menu entry, uninstall entry, optional desktop shortcut, optional sign-in start. Data lives under `%LOCALAPPDATA%\OZFA\DiskControl`. |
+| **`OZFA-Disk-Control-v3.2.0-Portable.zip`** | Unzip and run. Data, settings and logs live in a `Data` folder beside the executable, so the whole installation travels with the folder and leaves nothing behind. |
 
 Both are self-contained — the .NET runtime is inside the download. That is deliberate: this is a
 tool you reach for on a machine that is already in trouble, and "install the .NET Desktop Runtime
@@ -154,7 +154,7 @@ Full instructions, including how to uninstall and what is left behind, are in
 `SHA256SUMS.txt` is attached to every release. On Windows:
 
 ```powershell
-Get-FileHash .\OZFA-Disk-Control-v3.1.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\OZFA-Disk-Control-v3.2.0-Setup.exe -Algorithm SHA256
 ```
 
 Compare the result with the line for that file in `SHA256SUMS.txt`. From 1.4.0 the file also works
@@ -332,9 +332,10 @@ There are exactly three outbound connections the application can ever make:
 - **KLOWZY's website, for the [tools that open on request](#tools-that-open-on-request)**, and only once you
   ask for them. The request carries what you wrote in its window, the program's version, edition and language,
   the version of Windows, and a code that stands for this computer; the window lists all of it before you press
-  Send. After that the program connects while a request is waiting, when you enter a code or press *Check now*,
-  and once a day while the tools are open, with only the device code, the program's version and the licence's
-  number. If you never ask, it never connects. What happens to a request is described at
+  Send. After that the program connects when you enter a code or press *Check now*. In version 3.2.0 it
+  also checks waiting requests and checks active licences once per minute while the application is in the foreground.
+  Automatic Access checks pause when minimized, hidden or in the background. Overdue checks resume on return.
+  The checks carry only the device code, the program's version and the licence's number. If you never ask, it never connects. What happens to a request is described at
   [klowzy.com/ozfa-disk-control/privacy](https://klowzy.com/ozfa-disk-control/privacy).
 
 Everything the application records — disk identities, inspections, SMART snapshots, alerts, test

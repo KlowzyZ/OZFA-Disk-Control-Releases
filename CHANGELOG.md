@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.0 — 2027-01-02
+
+- Support licences approved by the owner's authorized KLOWZY Command Center companion, as well as existing licences.
+- Check active licences once per minute while OZFA is in the foreground. Pause automatic access checks when the application is minimized, hidden or in the background, and resume overdue checks when it returns.
+- Existing licences, settings and history remain compatible with an in-place installer upgrade. For portable copies, keep the existing `Data` folder.
+- Offline licences continue to work until expiry, subject to the existing licence rules; remote withdrawal is detected on a successful subsequent check.
+- No change to disk operations. The previous real-hardware validation limitations still apply.
+
 ## 3.1.0 — 2026-12-31
 
 Weak sectors can be cleared the way technicians clear them by hand, a report can be copied without
